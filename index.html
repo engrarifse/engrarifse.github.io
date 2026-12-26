@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Md Arifur Rahman, Test and Automation Engineer</title>
+  <meta name="description" content="Test and automation engineer in Erlangen, Germany. Projects in AI testing, driver assistance, radar, medical imaging and electric drives, with measured results.">
+  <link rel="canonical" href="https://engrarifse.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://engrarifse.github.io/">
+  <meta property="og:title" content="Md Arifur Rahman, Test and Automation Engineer">
+  <meta property="og:description" content="Projects in AI testing, driver assistance, radar, medical imaging and electric drives, with measured results.">
+  <meta property="og:image" content="https://engrarifse.github.io/img/adas-drives.jpg">
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Go to the content</a>
+  <div class="top">
+    <div class="wrap">
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#education">Education and skills</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <header class="intro">
+        <div>
+          <h1>Md Arifur Rahman</h1>
+          <p class="role">Test and automation engineer in Erlangen, Germany</p>
+          <p>I test software for cars, radar, medical scanners and electric drives. Since 2025 I also train and test computer vision models. I have a master degree in electrical engineering from Linköping University and two peer-reviewed papers.</p>
+          <p class="links"><a href="mailto:engr.rahmanarifur@gmail.com">E-mail</a> <a href="https://github.com/engrarifse">GitHub</a> <a href="https://www.linkedin.com/in/arifur-rahman-77154b201/">LinkedIn</a> <a href="https://scholar.google.com/citations?user=g6gDsSMAAAAJ">Google Scholar</a> <a href="https://orcid.org/0009-0001-1901-5208">ORCID</a></p>
+        </div>
+        <figure>
+          <img src="img/camera-faults.jpg" width="768" height="384" alt="Six road pictures: one clear, the others with dirt, water, blur, stripes and a tilted camera. The network names each fault">
+          <figcaption>A camera in a car must notice when it cannot see well. My <a href="https://github.com/engrarifse/camera-health-monitor">camera health monitor</a> finds five kinds of faults. The faults are drawn into real road pictures.</figcaption>
+        </figure>
+      </header>
+    </div>
+  </div>
+
+  <main id="main" class="wrap">
+    <section id="projects">
+      <h2>Projects</h2>
+      <p class="lead">Twelve open projects from 2026 with automated tests. I built them step by step with the help of AI tools, using virtual devices, public data and my own code. Nothing in them comes from an employer or customer.</p>
+      <div class="projects">
+        <article class="project">
+          <figure class="pic"><img src="img/adas-drives.jpg" width="1200" height="900" loading="lazy" alt="Six simulated drives by day, at night, in fog, with low sun and in rain, with the recognised signs and lights"></figure>
+          <div>
+            <h3>Front camera tests in simulated traffic</h3>
+            <p>A simulated car drives through 13 scenarios. A detector looks for traffic signs and traffic lights in the camera picture, and the output is checked against the requirements.</p>
+            <p class="result open"><b>176 of 195 checks met.</b> The other 19 are listed as findings, for example a red light that disappears in the low sun.</p>
+            <p class="tools">Python, OpenSCENARIO, esmini, PyTorch, ONNX, CAN</p>
+            <p class="code"><a href="https://github.com/engrarifse/adas-camera-test-bench">Code of adas-camera-test-bench</a></p>
+          </div>
+        </article>
+        <article class="project">
+          <figure class="pic"><img src="img/test-writer.png" width="1350" height="850" loading="lazy" alt="Review page with three test cases for a car window. One case has a warning for the reviewer"></figure>
+          <div>
+            <h3>Test cases written by a language model</h3>
+            <p>A local model writes test cases from requirements. Rules look for gaps, a second look compares the expected result, and a person approves each case.</p>
+            <p class="result open"><b>13 of 34 planted bugs found</b> by the best model. The test cases written by hand found all 34, so the review stays necessary.</p>
+            <p class="tools">Python, Ollama, Qwen 2.5, pytest</p>
+            <p class="code"><a href="https://github.com/engrarifse/ai-test-case-writer">Code of ai-test-case-writer</a></p>
+          </div>
+        </article>
+        <article class="project">
+          <figure class="pic"><img src="img/edrive-plug.png" width="1170" height="676" loading="lazy" alt="Torque, voltage and contactor over time. After the plug opens, the torque goes to zero, the contactor opens and the voltage falls"></figure>
+          <div>
+            <h3>Integration tests for a high voltage e-drive</h3>
+            <p>The car is virtual and the other control units are simulated on the CAN bus. 38 test cases cover switching on, driving, faults and safe switching off.</p>
+            <p class="result"><b>Torque gone after 57 ms</b> when a high voltage plug opens while driving. The limit is 80 ms.</p>
+            <p class="tools">Python, CAN and DBC, YAML, Azure DevOps, Codebeamer</p>
+            <p class="code"><a href="https://github.com/engrarifse/edrive-integration-bench">Code of edrive-integration-bench</a></p>
+          </div>
+        </article>
+        <article class="project">
+          <figure class="pic wide" tabindex="0" role="group" aria-label="Chart, can be scrolled sideways"><img src="img/radar-nights.svg" width="860" height="190" loading="lazy" alt="Distance error over 14 nights. It doubles in night 6, but goes over the limit of 0.1 m only in night 12"></figure>
+          <div>
+            <h3>Radar tests that run every night</h3>
+            <p>A virtual long range radar measures the echoes of a signal generator. The pipeline compares each value with the requirements and with the nights before.</p>
+            <p class="result"><b>Change reported in night 7.</b> The first test failed five nights later, in night 12.</p>
+            <p class="tools">Python, SCPI and PyVISA, NumPy, Jenkins, SQLite</p>
+            <p class="code"><a href="https://github.com/engrarifse/radar-test-pipeline">Code of radar-test-pipeline</a></p>
+          </div>
+        </article>
+        <article class="project">
+          <figure class="pic"><img src="img/ct-scan.png" width="900" height="490" loading="lazy" alt="Virtual body from head to feet and three slices through head, chest and legs"></figure>
+          <div>
+            <h3>Load tests for CT images</h3>
+            <p>A virtual scanner sends 1200 images per second to each of three computer nodes. The bench counts every image, compares the pixels and stops a node in the middle of a scan.</p>
+            <p class="result"><b>All 13 requirements met,</b> and all 251 damaged images were found.</p>
+            <p class="tools">Python, NumPy, TCP, Prometheus format, Jira, Confluence</p>
+            <p class="code"><a href="https://github.com/engrarifse/ct-pipeline-load-test">Code of ct-pipeline-load-test</a></p>
+          </div>
+        </article>
+        <article class="project">
+          <figure class="pic"><img src="img/engine-life.png" width="990" height="594" loading="lazy" alt="Prediction for one engine over 220 flights. The predicted number of flights left follows the true value down to zero"></figure>
+          <div>
+            <h3>Remaining life of aircraft engines</h3>
+            <p>Transformers predict how many flights an engine can still make. An agent answers questions about the fleet and prepares work orders, which a person has to approve.</p>
+            <p class="result"><b>Error of 10.7 flights</b> on 707 NASA test engines. Gradient boosting reaches 10.9, so the simple method is almost as good.</p>
+            <p class="tools">PyTorch, scikit-learn, language model with tools</p>
+            <p class="code"><a href="https://github.com/engrarifse/machine-health-agent">Code of machine-health-agent</a></p>
+          </div>
+        </article>
+      </div>
+      <h3 class="sub">More projects</h3>
+      <table>
+        <thead><tr><th scope="col">Project</th><th scope="col">What it does</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+            <tr><th scope="row"><a href="https://github.com/engrarifse/camera-health-monitor">Camera health monitor</a></th><td>A small neural network finds dirt, water, blur, stripes and tilt in road pictures.</td><td>Tested with 1068 pictures from 146 cars it had never seen. Two limits for false alarms were missed.</td></tr>
+            <tr><th scope="row"><a href="https://github.com/engrarifse/perception-test-suite">Perception test suite</a></th><td>How well a public detector finds pedestrians when the picture gets worse.</td><td>4 of 7 conditions within the limit. Night, noise and motion blur are not.</td></tr>
+            <tr><th scope="row"><a href="https://github.com/engrarifse/ai-assistant-test-suite">AI assistant test suite</a></th><td>Checks answers from a product manual: facts, refusals, attacks, speed.</td><td>The very small test model gave 62 % correct answers. The limit is 90 %, so it is not released.</td></tr>
+            <tr><th scope="row"><a href="https://github.com/engrarifse/ai-inbox-automation">AI inbox automation</a></th><td>Sorts customer mail, answers simple cases and gives the rest to a person.</td><td>2 wrong automatic replies in 60 mails with a very small model. Without the checks there would be 20.</td></tr>
+            <tr><th scope="row"><a href="https://github.com/engrarifse/device-update-test-bench">Device update test bench</a></th><td>Firmware updates, power cuts and many restarts on four virtual devices.</td><td>All 9 planted bugs found.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      <p class="lead">More than six years of test engineering in industry projects in Germany.</p>
+      <ol class="jobs">
+          <li><span class="when">2025 to today</span><div><h3>Computer vision and AI</h3><p>Training and tests of computer vision models. Python pipelines that check accuracy, speed and edge cases on new data.</p></div></li>
+          <li><span class="when">2022 to 2024</span><div><h3>High voltage e-drives</h3><p>Integration tests with EXAM, rest-bus simulation and CAN analysis. Test runs in Azure DevOps, results and defects in Codebeamer. Contact person for test activities and test status.</p></div></li>
+          <li><span class="when">2021 to 2022</span><div><h3>Long range radar</h3><p>Automated tests and data analysis in Python, regression tests and nightly builds with Jenkins.</p></div></li>
+          <li><span class="when">2019 to 2020</span><div><h3>Computed tomography</h3><p>Test concepts and test cases in IronPython and C#. Load tests and automatic power switching of the test environment.</p></div></li>
+          <li><span class="when">2017 to 2019</span><div><h3>Front cameras for driver assistance</h3><p>Scenario videos were played to the camera and the output was compared with the requirements. Python and CAPL, ISO 26262, requirements in IBM DOORS.</p></div></li>
+      </ol>
+    </section>
+
+    <section id="research">
+      <h2>Research</h2>
+      <div class="two">
+        <div>
+          <h3>Interests</h3>
+          <ul class="plain">
+            <li>Testing of machine learning in safety-critical systems</li>
+            <li>Test generation from requirements with language models</li>
+            <li>Camera perception with dirt, water, blur or darkness</li>
+            <li>Fault detection and remaining life of machines</li>
+            <li>Optimisation in communication networks</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Publications</h3>
+          <ol class="papers">
+            <li>A. Kannan, K. G. Venkatesan, A. Stagkopoulou, S. Li, S. Krishnan, <strong>A. Rahman</strong>. <a href="https://doi.org/10.4018/IJIIT.2015100101">A Novel Cloud Intrusion Detection System Using Feature Selection and Classification</a>. International Journal of Intelligent Information Technologies 11(4), 1–15, 2015.</li>
+            <li>M. M. K. Nipun, S. Roy, A. Korishe, M. H. Maruf, <strong>M. A. Rahman</strong>. <a href="https://doi.org/10.1109/ISIEA.2011.6108678">Ultra-low power Digital System Design using Sub-threshold logic styles</a>. IEEE Symposium on Industrial Electronics and Applications, 109–113, 2011.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="thesis">
+        <figure><div class="pic"><img src="img/network.png" width="1248" height="648" loading="lazy" alt="The same network twice, without and with turbulence. With turbulence many links are lost and the traffic takes other ways"></div>
+          <figcaption>The same network without and with turbulence. 18 of 60 links are lost, and the traffic takes other ways.</figcaption></figure>
+        <div>
+          <h3>Master thesis</h3>
+          <p>Routing and resource allocation in free space optical networks, which send data with light through the air. The method finds the ways for the traffic and the shares of power and bandwidth together.</p>
+          <p>In 2026 I wrote the code again in Python and corrected mistakes in my old MATLAB version. The result is proven to be less than 1 % away from the best possible value.</p>
+          <p class="code"><a href="https://github.com/engrarifse/fso-network-optimizer">Code of fso-network-optimizer</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2>Education and skills</h2>
+      <div class="two">
+        <div>
+          <h3>Education</h3>
+          <p><strong>M.Sc. in Electrical Engineering</strong>, 2016<br>Linköping University, Sweden</p>
+          <p><strong>B.Sc. in Electrical and Electronic Engineering</strong>, 2010<br>American International University–Bangladesh, Dhaka</p>
+          <p><strong>ISTQB Certified Tester</strong>, Foundation Level, 2020<br>AI Testing (CT-AI) in progress</p>
+          <p><strong>Languages</strong><br>English C1, German B1, Bengali</p>
+        </div>
+        <div>
+          <h3>Skills</h3>
+          <p><strong>Test automation</strong><br>Python, pytest, CAPL, EXAM, Robot Framework, load and regression tests</p>
+          <p><strong>Automotive</strong><br>ISO 26262, SPICE, HiL, SiL, rest-bus simulation, CAN, FlexRay</p>
+          <p><strong>Machine learning</strong><br>PyTorch, TensorFlow, OpenCV, scikit-learn, ONNX</p>
+          <p><strong>Tools</strong><br>Jenkins, Azure DevOps, GitHub Actions, Git, Docker, IBM DOORS, Codebeamer</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p class="mail"><a href="mailto:engr.rahmanarifur@gmail.com">engr.rahmanarifur@gmail.com</a></p>
+      <p class="links"><a href="https://github.com/engrarifse">GitHub</a> <a href="https://www.linkedin.com/in/arifur-rahman-77154b201/">LinkedIn</a> <a href="https://scholar.google.com/citations?user=g6gDsSMAAAAJ">Google Scholar</a> <a href="https://orcid.org/0009-0001-1901-5208">ORCID</a></p>
+      <p class="credits">Road pictures: <a href="https://github.com/commaai/comma10k">comma10k</a>, MIT license. Simulated roads: <a href="https://github.com/esmini/esmini">esmini</a>, MPL 2.0. This page has no cookies and no tracking.</p>
+    </div>
+  </footer>
+</body>
+</html>

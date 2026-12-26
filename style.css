@@ -1,0 +1,77 @@
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(fonts/barlow-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2")}
+:root{--ink:#17222d;--soft:#4c5b69;--line:#cfd8df;--pale:#eef3f6;--blue:#1b5680;--red:#a3180f;--green:#17694f;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1.5rem;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 1.125rem/1.55 Barlow,"Segoe UI",Arial,sans-serif}
+.wrap{max-width:70rem;margin:0 auto;padding:0 1.5rem}
+a{color:var(--blue);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{line-height:1.15;font-weight:600;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.6rem,6vw,4.25rem);letter-spacing:-.02em;line-height:1}
+h2{font-size:clamp(1.8rem,3.4vw,2.4rem);letter-spacing:-.01em}
+h3{font-size:1.45rem}
+p{margin:0;max-width:38rem;text-wrap:pretty}
+.skip{position:absolute;left:-99rem}.skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem 1rem;z-index:2}
+nav ul{display:flex;flex-wrap:wrap;gap:.25rem 1.75rem;list-style:none;margin:0;padding:1.25rem 0}
+nav a{display:inline-block;padding:.35rem 0;color:var(--ink);font-weight:500;text-decoration:none}
+nav a:hover{text-decoration:underline}
+.top{background:var(--pale)}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:3rem;align-items:center;padding:3rem 0 4.5rem}
+.role{font-size:1.35rem;font-weight:500;margin:1rem 0 1.25rem}
+.links{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;margin-top:1.75rem;font-weight:500}
+figure{margin:0}
+figcaption{font-size:1rem;line-height:1.45;color:var(--soft);margin-top:.7rem;max-width:38rem}
+section{padding:4.5rem 0 0}
+.lead{margin-top:.8rem;color:var(--soft)}
+.project{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.25rem 3rem;align-items:start;padding:2.5rem 0;border-top:1px solid var(--line)}
+.projects{margin-top:2.25rem}
+.pic{border:1px solid var(--line);overflow-x:auto;background:#fff}
+.pic img{width:100%}
+.project h3+p{margin-top:.6rem}
+.result{margin-top:1.1rem;padding-left:.9rem;border-left:4px solid var(--green)}
+.result.open{border-color:var(--red)}
+.result b{font-weight:600}
+.tools{margin-top:1rem;font-size:1rem;color:var(--soft)}
+.code{margin-top:.7rem;font-weight:500}
+table{width:100%;border-collapse:collapse;margin-top:1.5rem}
+th,td{text-align:left;vertical-align:top;padding:1rem 1.5rem 1rem 0;border-top:1px solid var(--line)}
+thead th{border-top:0;padding-bottom:.6rem;font-weight:500;color:var(--soft)}
+tbody th{font-weight:600;width:17rem}
+td:last-child{padding-right:0}
+.sub{margin-top:3rem}
+.jobs{list-style:none;margin:2.25rem 0 0;padding:0}
+.jobs li{display:grid;grid-template-columns:10rem minmax(0,1fr);gap:.25rem 2rem;padding:1.4rem 0;border-top:1px solid var(--line)}
+.jobs .when{font-weight:500;color:var(--soft);font-variant-numeric:tabular-nums}
+.jobs p{margin-top:.35rem;max-width:44rem}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem;margin-top:2.25rem}
+.two h3{margin-bottom:.8rem}
+.two p+p{margin-top:1rem}
+.plain{margin:0;padding-left:1.1rem}.plain li{margin:.3rem 0}
+.papers{margin:0;padding-left:1.3rem}.papers li{max-width:44rem}.papers li+li{margin-top:1.4rem}
+.thesis{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.25rem 3rem;align-items:start;margin-top:2.25rem}
+.thesis h3{margin-bottom:.6rem}
+.thesis p+p{margin-top:.9rem}
+.contact{margin-top:5rem;background:var(--ink);color:#fff}
+.contact .wrap{padding-top:3.5rem;padding-bottom:3rem}
+.contact a{color:#fff}
+.contact a:focus-visible{outline-color:#fff}
+.mail{font-size:clamp(1.25rem,4.4vw,2rem);font-weight:500;margin:1.25rem 0 1.5rem;overflow-wrap:anywhere}
+.credits{margin-top:3rem;font-size:1rem;color:#c3ced7;max-width:46rem}
+@media(max-width:52rem){
+ .intro,.project,.two,.thesis{grid-template-columns:minmax(0,1fr)}
+ .intro{gap:2.25rem;padding:1.5rem 0 3rem}
+ section{padding-top:3.5rem}
+ .wide img{width:620px;max-width:none}
+ thead{position:absolute;left:-99rem}
+ table,tbody,tr,th,td{display:block}
+ tr{border-top:1px solid var(--line);padding:1.1rem 0}
+ tbody th,td{border:0;padding:0;width:auto}
+ td{margin-top:.35rem}
+ .jobs li{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.contact{background:#fff;color:#000}.contact a,.credits{color:#000}nav{display:none}.project,.jobs li{break-inside:avoid}}
