@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with: {python-version: "3.13"}
-      - run: python -m unittest discover tests
+      - run: python -m unittest discover -b tests
       - run: python update_page.py
         env:
           GITHUB_TOKEN: ${{ github.token }}
