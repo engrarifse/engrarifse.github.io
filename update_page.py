@@ -61,7 +61,8 @@ def repositories(get, by_hand):
         if len(part) < 100:
             break
         number += 1
-    out = [r for r in out if not (r["fork"] or r["archived"] or r["private"] or r["size"] == 0 or r["name"] in HIDE or (r["created_at"][:10] < SINCE and r["name"] not in by_hand))]
+    # GitHub says size 0 for some time after the first push. A repository is only empty if it has no language either.
+    out = [r for r in out if not (r["fork"] or r["archived"] or r["private"] or r["size"] == 0 and not r.get("language") or r["name"] in HIDE or (r["created_at"][:10] < SINCE and r["name"] not in by_hand))]
     if not out:
         raise NoAnswer("GitHub shows no project")
     return sorted(out, key=lambda r: r["created_at"], reverse=True)
